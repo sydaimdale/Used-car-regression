@@ -586,3 +586,73 @@ print("\nADDITIONAL CHARTS SAVED")
 print("rmse_comparison.png")
 print("auction_profit_comparison.png")
 
+# STEP 14: BUSINESS VALUE COMPARISON TABLE
+
+table_data = [
+    ["Cars bought", baseline_bought, v1_bought],
+    ["Money-losing cars bought", baseline_losses, v1_losses],
+    [
+        "Total profit",
+        f"-${abs(baseline_total_profit):,.0f}"
+        if baseline_total_profit < 0
+        else f"${baseline_total_profit:,.0f}",
+        f"${v1_total_profit:,.0f}"
+    ]
+]
+
+fig, ax = plt.subplots(figsize=(8, 2.5))
+
+ax.axis("off")
+
+table = ax.table(
+    cellText=table_data,
+    colLabels=["Metric", "Baseline", "V1"],
+    cellLoc="center",
+    colWidths=[0.50, 0.25, 0.25],
+    loc="center"
+)
+
+table.auto_set_font_size(False)
+table.set_fontsize(12)
+table.scale(1, 2.3)
+
+# Format table
+for (row, col), cell in table.get_celld().items():
+    cell.set_edgecolor("#D1D5DB")
+    cell.set_linewidth(0.8)
+
+    if row == 0:
+        cell.set_facecolor("#24476B")
+        cell.set_text_props(color="white", weight="bold")
+    else:
+        cell.set_facecolor("white")
+
+    if col == 0 and row > 0:
+        cell.set_text_props(ha="left")
+
+    if row == 3:
+        cell.set_text_props(weight="bold")
+
+# Highlight profit results
+table[(3, 1)].set_text_props(color="#B91C1C")
+table[(3, 2)].set_text_props(color="#15803D")
+
+ax.set_title(
+    "40 Lots From One Recent Auction",
+    fontsize=14,
+    fontweight="bold",
+    pad=15
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    "auction_comparison_table.png",
+    dpi=300,
+    bbox_inches="tight",
+    facecolor="white"
+)
+
+plt.close()
+
+print("Auction comparison table saved.")
