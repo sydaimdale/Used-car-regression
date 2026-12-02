@@ -507,3 +507,82 @@ print(f"RMSE reduction: {rmse_reduction:.2f}%")
 print(f"Incremental auction profit: ${incremental_profit:,.2f}")
 
 
+# STEP 12: RMSE COMPARISON CHART
+
+fig, ax = plt.subplots(figsize=(6, 4))
+
+bars = ax.bar(
+    ["Baseline", "V1"],
+    [baseline_rmse, v1_rmse],
+    color=["#A6A6A6", "#24476B"],
+    width=0.5
+)
+
+ax.bar_label(
+    bars,
+    labels=[
+        f"${baseline_rmse:,.0f}",
+        f"${v1_rmse:,.0f}"
+    ],
+    padding=5,
+    fontsize=12
+)
+
+ax.set_title("Prediction Error on 72 Test Cars")
+ax.set_ylabel("RMSE ($)")
+ax.set_ylim(0, max(baseline_rmse, v1_rmse) * 1.2)
+
+ax.yaxis.set_major_formatter(
+    StrMethodFormatter("${x:,.0f}")
+)
+
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+
+plt.tight_layout()
+plt.savefig("rmse_comparison.png", dpi=300)
+plt.close()
+
+
+# STEP 13: AUCTION PROFIT COMPARISON
+
+fig, ax = plt.subplots(figsize=(6, 4))
+
+bars = ax.bar(
+    ["Baseline", "V1"],
+    [baseline_total_profit, v1_total_profit],
+    color=["#B85C5C", "#24476B"],
+    width=0.5
+)
+
+ax.axhline(0, color="black", linewidth=0.8)
+
+ax.bar_label(
+    bars,
+    labels=[
+        f"-${abs(baseline_total_profit):,.0f}",
+        f"${v1_total_profit:,.0f}"
+    ],
+    padding=6,
+    fontsize=12
+)
+
+ax.set_title("Total Profit Across 40 Auction Lots")
+ax.set_ylabel("Total Profit ($)")
+ax.set_ylim(-9000, 20000)
+
+ax.yaxis.set_major_formatter(
+    StrMethodFormatter("${x:,.0f}")
+)
+
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+
+plt.tight_layout()
+plt.savefig("auction_profit_comparison.png", dpi=300)
+plt.close()
+
+print("\nADDITIONAL CHARTS SAVED")
+print("rmse_comparison.png")
+print("auction_profit_comparison.png")
+
