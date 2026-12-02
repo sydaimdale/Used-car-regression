@@ -1,0 +1,8 @@
+Metric,Baseline,V1
+Auction lots evaluated,40.0,40.0
+Cars purchased,14.0,17.0
+Cars passed,26.0,23.0
+Money-losing purchases,10.0,6.0
+Total profit,-6000.0,15800.0
+Profit per purchased car,-428.57142857142856,929.4117647058823
+Profit per auction lot,-150.0,395.0
